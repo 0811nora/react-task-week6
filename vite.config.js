@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react'
 export default defineConfig(({ command }) => {
   return {
     plugins: [react()],
-    base: command === 'build' ? '/react-task-week5/' : '/',
+    base: command === 'build' ? '/react-task-week6/' : '/',
     css: {
       preprocessorOptions: {
         scss: {
