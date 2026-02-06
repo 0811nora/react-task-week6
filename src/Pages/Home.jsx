@@ -1,12 +1,28 @@
 import bannerImg from '../assets/img/banner-3.png';
 import MenuBtn from '../components/MenuBtn';
 import PageTransition from "../components/PageTransition";
+import { userCheck } from '../api/Api';
+import { useEffect } from 'react';
 
 
 
 function Home(){
+
+    useEffect(() => {
+        const checkUserState = async () =>{
+            try{
+                const res = await userCheck();
+                console.log(res)
+            }catch(err){
+                console.log(err)
+            }
+        }
+        checkUserState();
+    })
+
     return (<>
         <PageTransition>
+            
             <main className="home_main">
                 <div className="bg-primary">
                     <div className="container pb-5">

@@ -19,6 +19,7 @@ function ProductCard({data}) {
 
         try{
             const res = await postAddToCart(data);
+            console.log(res)
             successNotify(res.data.message)
 
         }catch(err){
@@ -46,7 +47,7 @@ function ProductCard({data}) {
                                     <h5 className="mb-2  me-2">{item.title}</h5>
                                     <span className="mb-2">
                                         {item.tags.map((i) => (
-                                            <span className="badge bg-dark fw-normal me-1">{i}</span>
+                                            <span key={i} className="badge bg-dark fw-normal me-1">{i}</span>
                                         ))}
                                     </span>
                                     <div className="d-flex justify-content-between">

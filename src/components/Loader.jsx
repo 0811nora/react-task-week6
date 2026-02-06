@@ -1,15 +1,15 @@
 function Loader() {
     return (
-        <div class="loader">
-            <div class="loader-inner">
-                <div class="loader-block"></div>
-                <div class="loader-block"></div>
-                <div class="loader-block"></div>
-                <div class="loader-block"></div>
-                <div class="loader-block"></div>
-                <div class="loader-block"></div>
-                <div class="loader-block"></div>
-                <div class="loader-block"></div>
+        <div className="loader">
+            <div className="loader-inner">
+                <div className="loader-block"></div>
+                <div className="loader-block"></div>
+                <div className="loader-block"></div>
+                <div className="loader-block"></div>
+                <div className="loader-block"></div>
+                <div className="loader-block"></div>
+                <div className="loader-block"></div>
+                <div className="loader-block"></div>
             </div>
         </div>
     )

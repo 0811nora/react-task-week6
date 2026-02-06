@@ -1,27 +1,29 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { getCart ,deleteCartItem, putCartItem } from "../api/Api";
 import { errorNotify, successNotify } from "../components/Toast";
 import Loader from "../components/Loader";
 import PageTransition from "../components/PageTransition";
+import { useNavigate } from "react-router-dom";
 
 
 function CartPage(){
 
     const [ cartAllList , setCartAllList ] = useState([]);
     const [ isLoading , setIsLoading ] = useState(false);
+    const navigate = useNavigate();
 
 
-    const getcart = async () => {
+    const getcart = useCallback(async () => {
         setIsLoading(true)
         try{
             const res = await getCart();
-            console.log(res.data.data.carts);
             setCartAllList(res.data.data.carts)
-            setIsLoading(false)
         }catch{
-            console.log("錯誤")
+            console.log("取得購物車錯誤")
+        }finally{
+            setIsLoading(false)
         }
-    }
+    },[])
 
     const totalPrice = useMemo(() => {
         return cartAllList.reduce((a,b) => a + b.final_total,0)
@@ -35,8 +37,18 @@ function CartPage(){
 
     useEffect(() => {
         getcart();
-    },[])
+    },[getcart])
 
+
+    const emptyCart = () => {
+        if(cartAllList.length === 0){
+            errorNotify("請先加入商品")
+            return
+        }else{
+            navigate("/order")
+        }
+    }
+    
 
     const delCartItem = async(id) => {
         
@@ -51,33 +63,34 @@ function CartPage(){
     }
 
 
-    const editQty = async(id,num,price,total,type) => {
+    const editQty = async(cartId,num,price,total,porductId,type) => {
 
         const newQty = type ? num + 1 : num -1
         const newtotal = type ? total + price : total - price
 
         if( newQty <= 0 ){
-            delCartItem(id)
+            delCartItem(cartId)
             return;
         }
 
         setCartAllList((pre) => (
-            pre.map((item) => item.id === id
+            pre.map((item) => item.id === cartId
                 ? {...item, qty: newQty , total:newtotal , final_total:newtotal}
                 : item
             )
         ))
         
         const data = {
-            "product_id": id,
+            "product_id": porductId,
             "qty": newQty
         }
 
         try{
-            const res = await putCartItem(id,data);
-            console.log(res)
+            await putCartItem(cartId,data);
+            getcart();
+            successNotify("已更新數量");
         }catch(err){
-            console.log(err)
+            errorNotify(err.response?.data?.message || "更新失敗");
         }
     }
 
@@ -95,7 +108,7 @@ function CartPage(){
     return(
         <PageTransition>
             <div className="cartPage">
-                <div className="bg-primary d-flex flex-column" style={{ minHeight: '88vh'}}>
+                <div className="bg-primary d-flex flex-column" style={{ minHeight: '90vh'}}>
                     <div className="container py-5">
                         <div className="mx-auto" >
                             <h2 className="text-center fw-bolder">即將屬於你的時刻</h2>
@@ -116,7 +129,9 @@ function CartPage(){
                                             </thead>
                                             {cartAllList.length === 0
                                                 ? <tbody>
-                                                    <td colspan="5" className="text-center fs-4" style={{padding:"90px 0"}}>購物車沒有商品，趕快去購買吧!</td>
+                                                    <tr>
+                                                        <td colSpan="5" className="text-center fs-4" style={{padding:"90px 0"}}>購物車沒有商品，趕快去購買吧!</td>
+                                                    </tr>
                                                     
                                                     </tbody>
                                                 : <tbody>
@@ -124,7 +139,7 @@ function CartPage(){
                                                         <tr key={item.id}>
                                                             <td className="pe-0">
                                                                 <button className="btn btn-text" onClick={()=> delCartItem(item.id)}>
-                                                                    <i class="bi bi-x-circle text-primary"></i>
+                                                                    <i className="bi bi-x-circle text-primary"></i>
                                                                 </button>
                                                             </td>
                                                             <td scope="row ">
@@ -134,12 +149,12 @@ function CartPage(){
                                                                 <span className="ms-3">{item.product.title}</span>
                                                             </td>
                                                             <td className="text-center countBtn">
-                                                                <button className="btn" onClick={()=>editQty(item.id,item.qty,item.product.price,item.total,0)}>
-                                                                    <i class="bi bi-dash text-white"></i>
+                                                                <button className="btn" onClick={()=>editQty(item.id,item.qty,item.product.price,item.total,item.product.id,0)}>
+                                                                    <i className="bi bi-dash text-white"></i>
                                                                 </button>
                                                                 <span className="px-3">{item.qty}</span>
-                                                                <button className="btn" onClick={()=>editQty(item.id,item.qty,item.product.price,item.total,1)}>
-                                                                    <i class="bi bi-plus-lg text-white"></i>
+                                                                <button className="btn" onClick={()=>editQty(item.id,item.qty,item.product.price,item.total,item.product.id,1)}>
+                                                                    <i className="bi bi-plus-lg text-white"></i>
                                                                 </button>
 
                                                                 
@@ -167,9 +182,8 @@ function CartPage(){
                                                     <p>總計金額</p>
                                                     <p className="fw-bold">$ {totalPrice}</p>
                                                 </div>
-                                                <button className="btn btn-dark w-100 mt-3 text-primary" 
-                                                    onClick={()=>errorNotify("不在本次作業範圍，所以功能沒做 :P")}
-                                                >確認結帳</button>
+                                                <button className="btn btn-dark w-100 mt-3 text-primary" onClick={emptyCart}>前往結帳</button>
+                                                
                                             </div>
                                         </div>
                                     </div>

@@ -44,6 +44,7 @@ function ProductDetail() {
                 setRecommendData(randomProducts(res.data.products));
                 setIsLoading(false);
                 
+                
             }catch(err){
                 console.log(err)
             }
@@ -51,11 +52,14 @@ function ProductDetail() {
         getProductData();
     },[])
 
+
+
     useEffect(() => {
         setNum(1);
     },[id])
 
     const targetData = allProduct.find((item) =>item.id === id);
+    console.log('targetData:',targetData);
 
     if(isLoading){
         return <div className="loader-overlay">
@@ -82,11 +86,11 @@ function ProductDetail() {
 
     return(<>
         <PageTransition>
-            <main className="productDetail bg-primary " style={{ minHeight: '88vh' }}>
+            <main className="productDetail bg-primary " style={{ minHeight: '90vh' }}>
                 <div className="container py-5">
                     <div className="mb-5">
                         <button onClick={() => navigate("/product")} className="btn btn-text  drakBtn">
-                            <i class="bi bi-arrow-left"></i> 馬卡龍列表
+                            <i className="bi bi-arrow-left"></i> 馬卡龍列表
                         </button>
                     </div>
                     <div className="mx-auto mb-5" style={{maxWidth:"960px"}}>
@@ -105,14 +109,14 @@ function ProductDetail() {
                                     </div>
                                     <div className="d-flex justify-content-between mt-auto">
                                         <div className="countBtn">
-                                            <button onClick={() => setNum( num <= 1 ? 1 : num-1)}><i class="bi bi-dash"></i></button>
+                                            <button onClick={() => setNum( num <= 1 ? 1 : num-1)}><i className="bi bi-dash"></i></button>
                                             <span className="fs-5 fw-bolder text-white px-4" value={num}>{num}</span>
-                                            <button onClick={() => setNum(num +1)}><i class="bi bi-plus-lg"></i></button>
+                                            <button onClick={() => setNum(num +1)}><i className="bi bi-plus-lg"></i></button>
                                         </div>
                                         <div className="">
                                             <button className="btn btn-primary px-4  rounded-0 addCartBtn"
                                                 onClick={()=>postAddCart(targetData.id,num)}>
-                                                <i class="bi bi-plus-lg me-2"></i>購物車
+                                                <i className="bi bi-plus-lg me-2"></i>購物車
                                             </button>
                                         </div>
                                     </div>

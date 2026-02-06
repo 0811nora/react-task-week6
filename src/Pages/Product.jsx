@@ -30,6 +30,7 @@ function Product(){
                 setCategoryProduct(res.data.products);
                 setIsLoading(false)
                 
+                
             }catch(err){
                 console.log(err)
             }
@@ -55,7 +56,7 @@ function Product(){
 }
 
     return (
-        <div className="bg-primary d-flex flex-column" style={{ minHeight: '88vh' }}>
+        <div className="bg-primary d-flex flex-column" style={{ minHeight: '90vh' }}>
             <div className="bg-primary py-5">
                 <div className="container ">
 

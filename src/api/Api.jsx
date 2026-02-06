@@ -7,6 +7,24 @@ export { apiUrl, apiPath };
 
 
 
+// ********** [ 管理者 ] **********
+
+//登入API
+export const postSignin = (data) =>{
+    return axios.post(`${apiUrl}/admin/signin`,data);
+}
+
+// 驗證登入狀態
+export const userCheck = () =>{
+    return axios.post(`${apiUrl}/api/user/check`,{});
+}
+
+// 登出
+export const userLogout = () =>{
+    return axios.post(`${apiUrl}/logout`,{});
+}
+
+
 
 
 // ********** [ 產品 ] **********

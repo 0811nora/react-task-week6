@@ -3,7 +3,11 @@ import { NavLink } from 'react-router-dom';
 
 
 
+
+
 function Header() {
+
+    const token = document.cookie.split("; ").find((row) => row.startsWith("admToken="))?.split("=")[1];
 
     return (
         <nav className="navbar  bg-primary   position-sticky top-0 w-100 z-3" style={{
@@ -24,6 +28,11 @@ function Header() {
                     <li className="nav-item  text-center">
                         <NavLink className="nav-link nav-btn" to='/cart'>
                             <i className="bi bi-cart-fill position-relative px-1" style={{fontSize:"24px" }} ></i>
+                        </NavLink>
+                    </li>
+                    <li className="nav-item  text-center">
+                        <NavLink className="nav-link  nav-btn text-dark  fw-bolder w-100 px-2" to={token ? '/admin' : '/login'}  >
+                            {token ? "你是管理者" : "登入"}
                         </NavLink>
                     </li>
                 </ul>
