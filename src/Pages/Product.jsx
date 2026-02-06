@@ -17,10 +17,6 @@ function Product(){
     
 
     
-    useEffect(()=>{
-        console.log(allProduct)
-    },[allProduct])
-    
     useEffect(() => {
         const getProductData = async () => {
             setIsLoading(true)

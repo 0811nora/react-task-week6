@@ -54,7 +54,6 @@ function CartPage(){
         
         try{
             const res = await deleteCartItem(id);
-            console.log(res.data.message)
             getcart();
             successNotify(res.data.message)
         }catch(err){

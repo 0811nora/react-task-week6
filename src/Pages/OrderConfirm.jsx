@@ -23,7 +23,6 @@ const OrderConfirm = () => {
 
     const onSubmit = async(data) => {
         setIsLoading(true)
-        console.log(data);
 
         const userInfo = {
             user: {
@@ -35,7 +34,6 @@ const OrderConfirm = () => {
             message: data.userMessage
         }
 
-        console.log(userInfo)
 
 
         try{
@@ -62,7 +60,6 @@ const OrderConfirm = () => {
             try{
                 const res = await getCart();
                 setCartAllList(res.data.data.carts)
-                console.log("購物車資料:",res.data.data.carts)
                 setIsOrderDone(false)
             }catch{
                 console.log("取得購物車錯誤")

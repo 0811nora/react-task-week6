@@ -44,7 +44,6 @@ const Login = () => {
         try{
             const res = await postSignin(data);;
             successNotify(res.data.message);
-            console.log(res.data.message);
             setLoginData(res.data)
             reset();
 

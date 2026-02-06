@@ -10,12 +10,7 @@ function Home(){
 
     useEffect(() => {
         const checkUserState = async () =>{
-            try{
-                const res = await userCheck();
-                console.log(res)
-            }catch(err){
-                console.log(err)
-            }
+            await userCheck();
         }
         checkUserState();
     })

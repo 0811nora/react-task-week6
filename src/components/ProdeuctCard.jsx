@@ -19,7 +19,6 @@ function ProductCard({data}) {
 
         try{
             const res = await postAddToCart(data);
-            console.log(res)
             successNotify(res.data.message)
 
         }catch(err){

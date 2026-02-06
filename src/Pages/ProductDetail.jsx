@@ -22,9 +22,7 @@ function ProductDetail() {
     const [ isLoading , setIsLoading ] = useState(false);
 
 
-    useEffect(()=>{
-        console.log(allProduct)
-    },[allProduct])
+
 
 
     const  randomProducts = (products) => {
@@ -43,8 +41,6 @@ function ProductDetail() {
                 setAllProduct(res.data.products);
                 setRecommendData(randomProducts(res.data.products));
                 setIsLoading(false);
-                
-                
             }catch(err){
                 console.log(err)
             }
@@ -59,7 +55,6 @@ function ProductDetail() {
     },[id])
 
     const targetData = allProduct.find((item) =>item.id === id);
-    console.log('targetData:',targetData);
 
     if(isLoading){
         return <div className="loader-overlay">
